@@ -15,11 +15,11 @@
   </header>
   <main class="mental-main">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="index.html">Home</a><span>/</span><a href="math.html">Math</a><span>/</span><span>General Math</span>
+      <a href="index.html">Home</a><span>/</span><a href="math.html">Math</a><span>/</span><span>Mental Math</span>
     </nav>
 
     <section class="mental-panel" id="setup-panel">
-      <h1>General Math</h1>
+      <h1>Mental Math</h1>
       <div class="mental-settings">
         <label>
           Terms
@@ -30,15 +30,13 @@
             <option value="5">5</option>
           </select>
         </label>
-        <label>
-          Operation
-          <select id="operation">
-            <option value="+">Addition</option>
-            <option value="-">Subtraction</option>
-            <option value="*">Multiplication</option>
-            <option value="/">Division</option>
-          </select>
-        </label>
+        <fieldset class="mental-operations">
+          <legend>Equations</legend>
+          <label><input type="checkbox" name="operation" value="+" checked> Addition</label>
+          <label><input type="checkbox" name="operation" value="-" checked> Subtraction</label>
+          <label><input type="checkbox" name="operation" value="*" checked> Multiplication</label>
+          <label><input type="checkbox" name="operation" value="/" checked> Division</label>
+        </fieldset>
         <label>
           Minimum
           <input id="minimum" type="number" value="1" min="0" max="1000000">
@@ -46,6 +44,17 @@
         <label>
           Maximum
           <input id="maximum" type="number" value="100" min="1" max="1000000">
+        </label>
+        <label>
+          Next question
+          <select id="advance-mode">
+            <option value="automatic">Automatically</option>
+            <option value="button">After clicking Next</option>
+          </select>
+        </label>
+        <label class="mental-custom">
+          Only test these equations
+          <textarea id="custom-equations" rows="3" placeholder="3*7, 4*8&#10;9+2, 12-5"></textarea>
         </label>
       </div>
       <button class="primary-button mental-start" id="start-button" type="button">Start</button>
@@ -62,6 +71,7 @@
         Answer
         <input class="mental-answer" id="answer" type="text" inputmode="text" autocomplete="off">
       </label>
+      <button class="primary-button mental-next" id="next-button" type="button" hidden>Next question</button>
     </section>
   </main>
 </body>

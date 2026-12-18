@@ -1,9 +1,11 @@
 const setupPanel = document.querySelector("#setup-panel");
 const practicePanel = document.querySelector("#practice-panel");
 const termCountInput = document.querySelector("#term-count");
-const operationInput = document.querySelector("#operation");
 const minimumInput = document.querySelector("#minimum");
 const maximumInput = document.querySelector("#maximum");
+const advanceModeInput = document.querySelector("#advance-mode");
+const customEquationsInput = document.querySelector("#custom-equations");
+const nextButton = document.querySelector("#next-button");
 const setupError = document.querySelector("#setup-error");
 const startButton = document.querySelector("#start-button");
 const stopButton = document.querySelector("#stop-button");
@@ -13,14 +15,59 @@ const scoreElement = document.querySelector("#score");
 
 let correctAnswer = null;
 let correctCount = 0;
+let answerAccepted = false;
+let customProblems = [];
 
 function randomInteger(minimum, maximum) {
   return Math.floor(Math.random() * (maximum - minimum + 1)) + minimum;
 }
 
+function parseCustomProblems(text) {
+  return text
+    .split(/[,\n;]+/)
+    .map(expression => expression.trim())
+    .filter(Boolean)
+    .map(expression => {
+      const match = expression.match(/^(\d+(?:\.\d+)?)\s*(?:×|x|\*)\s*(\d+(?:\.\d+)?)$/i)
+        || expression.match(/^(\d+(?:\.\d+)?)\s*([+\-÷/])\s*(\d+(?:\.\d+)?)$/);
+      if (!match) return null;
+
+      if (match.length === 4) {
+        const left = Number(match[1]);
+        const right = Number(match[3]);
+        const operator = match[2].replace("×", "*").replace("x", "*").replace("÷", "/");
+        let answer;
+        if (operator === "+") answer = left + right;
+        if (operator === "-") answer = left - right;
+        if (operator === "*") answer = left * right;
+        if (operator === "/") answer = right === 0 ? null : left / right;
+        if (answer === null) return null;
+        return {
+          display: `${left} ${operator === "*" ? "×" : operator === "/" ? "÷" : operator} ${right}`,
+          answer
+        };
+      }
+
+      const left = Number(match[1]);
+      const right = Number(match[2]);
+      return {
+        display: `${left} × ${right}`,
+        answer: left * right
+      };
+    })
+    .filter(problem => problem !== null);
+}
+
 function createProblem() {
+  if (customProblems.length > 0) {
+    const problem = customProblems[Math.floor(Math.random() * customProblems.length)];
+    correctAnswer = problem.answer;
+    return problem.display;
+  }
+
   const termCount = Number(termCountInput.value);
-  const operation = operationInput.value;
+  const selectedOperations = Array.from(document.querySelectorAll('input[name="operation"]:checked'), input => input.value);
+  const operation = selectedOperations[Math.floor(Math.random() * selectedOperations.length)];
   const minimum = Number(minimumInput.value);
   const maximum = Number(maximumInput.value);
   let terms = [];
@@ -73,14 +120,38 @@ function createProblem() {
 function showNextProblem() {
   questionElement.textContent = createProblem();
   answerInput.value = "";
+  answerInput.disabled = false;
+  nextButton.hidden = true;
+  answerAccepted = false;
   answerInput.focus();
 }
 
 startButton.addEventListener("click", () => {
   const minimum = Number(minimumInput.value);
   const maximum = Number(maximumInput.value);
+  const selectedOperations = document.querySelectorAll('input[name="operation"]:checked');
+  const customText = customEquationsInput.value.trim();
+  customProblems = customText ? parseCustomProblems(customText) : [];
 
-  if (!Number.isInteger(minimum) || !Number.isInteger(maximum) || minimum < 0 || maximum < 1 || minimum >= maximum) {
+  if (customText && customProblems.length === 0) {
+    setupError.textContent = "Write equations like 3*7, 4*8 or 9+2.";
+    setupError.hidden = false;
+    return;
+  }
+
+  if (customText && customProblems.length !== customText.split(/[,\n;]+/).filter(expression => expression.trim()).length) {
+    setupError.textContent = "Check the equations; use formats like 3*7 or 4+8.";
+    setupError.hidden = false;
+    return;
+  }
+
+  if (!customText && selectedOperations.length === 0) {
+    setupError.textContent = "Select at least one equation type.";
+    setupError.hidden = false;
+    return;
+  }
+
+  if (!customText && (!Number.isInteger(minimum) || !Number.isInteger(maximum) || minimum < 0 || maximum < 1 || minimum >= maximum)) {
     setupError.textContent = "Minimum must be lower than maximum.";
     setupError.hidden = false;
     return;
@@ -99,13 +170,22 @@ stopButton.addEventListener("click", () => {
   setupPanel.hidden = false;
 });
 
+nextButton.addEventListener("click", showNextProblem);
+
 answerInput.addEventListener("input", () => {
-  if (answerInput.value.trim() === "") return;
+  if (answerInput.value.trim() === "" || answerAccepted) return;
 
   const typedAnswer = Number(answerInput.value);
   if (Number.isFinite(typedAnswer) && typedAnswer === correctAnswer) {
+    answerAccepted = true;
     correctCount += 1;
     scoreElement.textContent = `${correctCount} correct`;
-    showNextProblem();
+    if (advanceModeInput.value === "automatic") {
+      showNextProblem();
+    } else {
+      answerInput.disabled = true;
+      nextButton.hidden = false;
+      nextButton.focus();
+    }
   }
 });
