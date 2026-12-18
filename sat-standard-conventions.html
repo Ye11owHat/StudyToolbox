@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111811">
+  <title>StudyShare</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="sat-standard-conventions.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">S</span> StudyShare</a>
+    <a class="header-link" href="sat-reading-writing.html">← Reading and Writing</a>
+  </header>
+  <main class="sat-practice-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="index.html">Home</a><span>/</span><a href="sat.html">SAT</a><span>/</span><a href="sat-reading-writing.html">Reading and Writing</a><span>/</span><span>Standard English Conventions</span>
+    </nav>
+    <div class="sat-practice-toolbar">
+      <h1>Standard English Conventions</h1>
+      <div>
+        <span id="question-count"></span>
+        <button class="text-button" id="shuffle-button" type="button">↻ Shuffle</button>
+      </div>
+    </div>
+    <section class="sat-question-card" aria-live="polite">
+      <article class="sat-passage" id="passage"></article>
+      <div class="sat-question-content">
+        <p class="sat-question-meta" id="question-meta"></p>
+        <h2 id="question"></h2>
+        <div class="sat-choices" id="choices"></div>
+        <button class="primary-button sat-answer-button" id="answer-button" type="button">Show answer</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
