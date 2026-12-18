@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111811">
+  <title>StudyToolbox</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="sat-expression-ideas-questionbank.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">T</span> StudyToolbox</a>
+    <a class="header-link" href="sat-reading-writing.html">← Reading and Writing</a>
+  </header>
+  <main class="sat-practice-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="index.html">Home</a><span>/</span><a href="sat.html">SAT</a><span>/</span><a href="sat-reading-writing.html">Reading and Writing</a><span>/</span><span>Expression of Ideas (QuestionBank)</span>
+    </nav>
+    <div class="sat-practice-toolbar">
+      <h1>Expression of Ideas (QuestionBank)</h1>
+      <div><span id="question-count">Question 1 of 6</span></div>
+    </div>
+    <section class="sat-question-card" id="test-card" aria-live="polite">
+      <article class="sat-passage" id="passage"></article>
+      <div class="sat-question-content">
+        <p class="sat-question-meta" id="question-meta"></p>
+        <h2 id="question"></h2>
+        <div class="sat-choices" id="choices"></div>
+        <button class="primary-button sat-answer-button" id="next-button" type="button" disabled>Next question</button>
+      </div>
+    </section>
+    <section class="qb-results" id="results" hidden>
+      <div class="qb-score-card">
+        <p class="sat-question-meta">Test complete</p>
+        <h2 id="score-heading"></h2>
+        <p id="score-summary"></p>
+        <button class="text-button" id="restart-button" type="button">↻ Retake test</button>
+      </div>
+      <h2 class="qb-review-heading">Question review</h2>
+      <div id="review-list"></div>
+    </section>
+  </main>
+</body>
+</html>
