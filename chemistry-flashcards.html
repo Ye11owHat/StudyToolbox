@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111811">
+  <title>StudyShare</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="chemistry-flashcards.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">S</span> StudyShare</a>
+    <a class="header-link" href="general-science.html">← General Science</a>
+  </header>
+  <main class="flashcard-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="science.html">Science</a><span>/</span><a href="general-science.html">General Science</a><span>/</span><span>Metric Prefixes</span></nav>
+    <section class="flashcard-heading">
+      <h1>Metric Prefixes</h1>
+    </section>
+    <div class="study-toolbar">
+      <span class="equation-set-label" id="set-label">13 metric prefix flashcards</span>
+      <button class="text-button" id="shuffle-button" type="button">↻ Shuffle</button>
+    </div>
+    <section class="study-card" aria-live="polite">
+      <div class="card-topline">
+        <span class="category-pill">METRIC PREFIX</span>
+        <span class="card-count" id="card-count"></span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-label="Metric prefix progress" aria-valuemin="1" aria-valuemax="13" aria-valuenow="1" id="progress-track"><span id="progress-fill"></span></div>
+      <div class="problem-area">
+        <p class="problem-label">RECALL THE PREFIX</p>
+        <h2 id="question"></h2>
+      </div>
+      <div class="answer-area" id="answer-area" hidden>
+        <div class="answer-heading"><span class="check-mark" aria-hidden="true">✓</span><h3>Metric prefix</h3></div>
+        <ul class="solution-steps" id="solution-steps"></ul>
+      </div>
+      <div class="card-actions">
+        <button class="primary-button reveal-button" id="reveal-button" type="button">Show the answer</button>
+        <div class="step-controls">
+          <button class="secondary-button" id="previous-button" type="button" aria-label="Previous flashcard">←</button>
+          <button class="secondary-button next-button" id="next-button" type="button">Next card <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+    <p class="study-tip"><span aria-hidden="true">✦</span> Tip: Say the symbol and power of ten together to build the connection.</p>
+  </main>
+</body>
+</html>

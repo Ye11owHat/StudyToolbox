@@ -109,6 +109,9 @@ a.subject-card:hover { transform: translateY(-3px); border-color: #526a3d; box-s
 .primary-button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 13px; padding: 0 18px; border: 0; border-radius: 10px; background: var(--accent); color: #182019; font-weight: 700; cursor: pointer; transition: background .15s ease, transform .15s ease; }
 .primary-button:hover { background: var(--accent-dark); transform: translateY(-1px); }
 .back-link { display: inline-block; margin-top: 24px; color: var(--muted); font-size: 13px; font-weight: 600; }
+.module-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.module-card { display: block; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+a.module-card:hover { transform: translateY(-3px); border-color: #526a3d; box-shadow: 0 12px 30px rgba(0, 0, 0, .24); }
 
 .flashcard-main { max-width: 780px; padding: 34px 0 70px; }
 .flashcard-main .breadcrumbs { margin-bottom: 31px; }
@@ -149,6 +152,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
   .site-header { height: 65px; padding: 0 20px; }
   .home-main { padding-top: 62px; }
   .subject-grid { grid-template-columns: 1fr; }
+  .module-grid { grid-template-columns: 1fr; }
   .subject-card { min-height: 150px; }
   .section-main { padding-top: 27px; }
   .breadcrumbs { margin-bottom: 30px; }
