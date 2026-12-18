@@ -153,34 +153,20 @@ const cards = [
 
 let currentPosition = 0;
 let visibleCards = cards.map((_, index) => index);
+let answerVisible = false;
 
 const questionElement = document.querySelector("#question");
 const countElement = document.querySelector("#card-count");
-const answerArea = document.querySelector("#answer-area");
-const stepsElement = document.querySelector("#solution-steps");
-const answerElement = document.querySelector("#answer-result");
 const revealButton = document.querySelector("#reveal-button");
-const previousButton = document.querySelector("#previous-button");
-const nextButton = document.querySelector("#next-button");
 const progressTrack = document.querySelector("#progress-track");
 const progressFill = document.querySelector("#progress-fill");
 
 function renderCard() {
   const card = cards[visibleCards[currentPosition]];
+  answerVisible = false;
   questionElement.textContent = card.question;
   countElement.textContent = `Equation ${currentPosition + 1} of ${visibleCards.length}`;
-  answerArea.hidden = true;
-  revealButton.textContent = "Show the steps";
-  stepsElement.replaceChildren(...card.steps.map((step) => {
-    const item = document.createElement("li");
-    item.textContent = step;
-    return item;
-  }));
-  answerElement.textContent = card.answer;
-  previousButton.disabled = currentPosition === 0;
-  nextButton.innerHTML = currentPosition === visibleCards.length - 1
-    ? 'Start over <span aria-hidden="true">↻</span>'
-    : 'Next equation <span aria-hidden="true">→</span>';
+  revealButton.textContent = "Show the answer";
   const progress = ((currentPosition + 1) / visibleCards.length) * 100;
   progressFill.style.width = `${progress}%`;
   progressTrack.setAttribute("aria-valuemax", String(visibleCards.length));
@@ -188,20 +174,15 @@ function renderCard() {
 }
 
 revealButton.addEventListener("click", () => {
-  answerArea.hidden = !answerArea.hidden;
-  revealButton.textContent = answerArea.hidden ? "Show the steps" : "Hide the steps";
-});
-
-previousButton.addEventListener("click", () => {
-  if (currentPosition > 0) {
-    currentPosition -= 1;
+  if (!answerVisible) {
+    const card = cards[visibleCards[currentPosition]];
+    questionElement.textContent = card.answer.replace(/^Answer:\s*/, "");
+    revealButton.textContent = "Next card";
+    answerVisible = true;
+  } else {
+    currentPosition = currentPosition === visibleCards.length - 1 ? 0 : currentPosition + 1;
     renderCard();
   }
-});
-
-nextButton.addEventListener("click", () => {
-  currentPosition = currentPosition === visibleCards.length - 1 ? 0 : currentPosition + 1;
-  renderCard();
 });
 
 document.querySelector("#shuffle-button").addEventListener("click", () => {
@@ -215,9 +196,7 @@ document.querySelector("#shuffle-button").addEventListener("click", () => {
 
 document.addEventListener("keydown", (event) => {
   if (event.altKey || event.ctrlKey || event.metaKey || event.target instanceof HTMLButtonElement) return;
-  if (event.key === "ArrowRight") nextButton.click();
-  if (event.key === "ArrowLeft") previousButton.click();
-  if (event.key === "Enter" && event.target === document.body) revealButton.click();
+  if (event.key === "Enter" || event.key === " ") revealButton.click();
 });
 
 renderCard();

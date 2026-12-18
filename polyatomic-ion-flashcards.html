@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111811">
+  <title>StudyShare</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="polyatomic-ion-flashcards.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">S</span> StudyShare</a>
+    <a class="header-link" href="chemistry.html">← Chemistry</a>
+  </header>
+  <main class="flashcard-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="index.html">Home</a><span>/</span><a href="science.html">Science</a><span>/</span><a href="chemistry.html">Chemistry</a><span>/</span><span>Polyatomic Ions</span>
+    </nav>
+    <section class="flashcard-heading">
+      <h1>Polyatomic Ions</h1>
+    </section>
+    <div class="study-toolbar ion-toolbar">
+      <fieldset class="ion-mode">
+        <legend>Front side</legend>
+        <label><input type="radio" name="front-mode" value="formula" checked> Formula</label>
+        <label><input type="radio" name="front-mode" value="name"> Name</label>
+      </fieldset>
+      <button class="text-button" id="shuffle-button" type="button">↻ Shuffle</button>
+    </div>
+    <section class="study-card" aria-live="polite">
+      <div class="card-topline">
+        <span class="category-pill" id="category-pill">POLYATOMIC ION</span>
+        <span class="card-count" id="card-count"></span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-label="Polyatomic ion progress" aria-valuemin="1" aria-valuemax="20" aria-valuenow="1" id="progress-track"><span id="progress-fill"></span></div>
+      <div class="problem-area ion-card-front">
+        <p class="problem-label" id="front-label">FORMULA</p>
+        <h2 id="question"></h2>
+      </div>
+      <div class="card-actions">
+        <button class="primary-button reveal-button" id="reveal-button" type="button">Show the answer</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
