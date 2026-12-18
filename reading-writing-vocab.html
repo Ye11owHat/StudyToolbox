@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111811">
+  <title>StudyShare</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="reading-writing-vocab.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">S</span> StudyShare</a>
+    <a class="header-link" href="reading-writing.html">← Reading and Writing</a>
+  </header>
+  <main class="flashcard-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="index.html">Home</a><span>/</span><a href="reading-writing.html">Reading and Writing</a><span>/</span><span>Vocab</span>
+    </nav>
+    <section class="flashcard-heading">
+      <h1>Vocab</h1>
+    </section>
+    <div class="study-toolbar">
+      <span class="equation-set-label" id="set-label"></span>
+      <button class="text-button" id="shuffle-button" type="button">↻ Shuffle</button>
+    </div>
+    <section class="study-card" aria-live="polite">
+      <div class="card-topline">
+        <span class="category-pill" id="category-pill">VOCABULARY</span>
+        <span class="card-count" id="card-count"></span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-label="Vocabulary progress" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" id="progress-track"><span id="progress-fill"></span></div>
+      <div class="problem-area vocab-card-front">
+        <p class="problem-label" id="card-label">SENTENCE</p>
+        <h2 id="sentence"></h2>
+      </div>
+      <div class="card-actions">
+        <button class="primary-button reveal-button" id="reveal-button" type="button">Show the answer</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
