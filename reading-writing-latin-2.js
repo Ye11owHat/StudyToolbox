@@ -147,6 +147,49 @@ function renderCard() {
   progressTrack.setAttribute("aria-valuenow", String(currentPosition + 1));
 }
 
+function appendBoldExamples(container, examples, term) {
+  container.append(document.createTextNode("Example words: "));
+  const variants = term
+    .replace(/^-/, "")
+    .replace(/-$/, "")
+    .split("/")
+    .map((variant) => variant.trim().replace(/^-|-$/, ""));
+  const pattern = variants
+    .filter(Boolean)
+    .sort((a, b) => b.length - a.length)
+    .map((variant) => variant.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+    .join("|");
+
+  if (!pattern) {
+    container.append(document.createTextNode(examples));
+    return;
+  }
+
+  const matcher = new RegExp(`(${pattern})`, "ig");
+  const exampleParts = examples.split(/(,\s*)/);
+
+  exampleParts.forEach((part) => {
+    if (/^,\s*$/.test(part)) {
+      container.append(document.createTextNode(part));
+      return;
+    }
+
+    let lastIndex = 0;
+    for (const match of part.matchAll(matcher)) {
+      if (match.index > lastIndex) {
+        container.append(document.createTextNode(part.slice(lastIndex, match.index)));
+      }
+      const boldPart = document.createElement("strong");
+      boldPart.textContent = match[0];
+      container.append(boldPart);
+      lastIndex = match.index + match[0].length;
+    }
+    if (lastIndex < part.length) {
+      container.append(document.createTextNode(part.slice(lastIndex)));
+    }
+  });
+}
+
 revealButton.addEventListener("click", () => {
   if (!answerVisible) {
     const card = cards[visibleCards[currentPosition]];
@@ -160,7 +203,7 @@ revealButton.addEventListener("click", () => {
     examples.style.marginTop = "18px";
     examples.style.fontSize = "clamp(16px, 3vw, 22px)";
     examples.style.color = "#dce7d8";
-    examples.textContent = `Example words: ${card.examples}`;
+    appendBoldExamples(examples, card.examples, card.term);
     termElement.append(examples);
     revealButton.textContent = "Next card";
     answerVisible = true;
